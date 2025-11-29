@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ data.name }} - Resume Builder</title>
+    <link rel="stylesheet" href="\static\styles\style.css">
+</head>
+
+<body>
+
+<div class="resume-container">
+
+    <header>
+        <h1>{{ data.name }}</h1>
+        <h3>{{ data.title }}</h3>
+
+        <p>{{ data.email }} | {{ data.phone }}</p>
+    </header>
+
+    <section>
+        <h2>Professional Summary</h2>
+        <p>{{ data.summary }}</p>
+    </section>
+
+    <section>
+        <h2>Skills</h2>
+        <ul>
+            {% for skill in data.skills.split(",") %}
+            <li>{{ skill.strip() }}</li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    <section>
+        <h2>Experience</h2>
+        <p>{{ data.experience | safe }}</p>
+    </section>
+
+    <section>
+        <h2>Education</h2>
+        <p>{{ data.education | safe }}</p>
+    </section>
+
+</div>
+
+</body>
+</html>
